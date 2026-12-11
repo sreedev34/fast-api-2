@@ -56,14 +56,14 @@ pipeline {
                     sh "git clone ${MANIFEST_REPO} . || true"
                     withCredentials([usernamePassword(credentialsId: "${GIT_CREDENTIALS_ID}", usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
                         sh """
-                            git remote set-url origin https://\${GH_USER}:\${GH_TOKEN}@github.com/sreedev34/fast-api-2-app.git
+                            git remote set-url origin https://\${GH_USER}:\${GH_TOKEN}@github.com/sreedev34/fast-api-2.git
                             git pull --rebase origin ${MANIFEST_BRANCH}
                             
-                            sed -i '/name: fast-api-2-app/{n;s|image:.*|image: ${DOCKER_IMAGE}:${env.BUILD_NUMBER}|}' k8s/Deployment.yaml
+                            sed -i '/name: fast-api-2/{n;s|image:.*|image: ${DOCKER_IMAGE}:${env.BUILD_NUMBER}|}' k8s/Deployment.yaml
                             
                             git config user.name "sreedev34"
                             git config user.email "sreedevpattiam@gmail.com"
-                            git commit -am "chore(manifest): update fast-api-2-app image tag to ${env.BUILD_NUMBER} [skip ci]"
+                            git commit -am "chore(manifest): update fast-api-2 image tag to ${env.BUILD_NUMBER} [skip ci]"
                             git push origin ${MANIFEST_BRANCH}
                         """
                     }
